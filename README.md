@@ -57,6 +57,3 @@ To go back to the default look, turn off **Use alternative Web UI**.
 - [qBittorrent](https://github.com/qbittorrent/qBittorrent) — the Web UI this theme is based on
   (GPL-2.0-or-later). This project is not affiliated with the qBittorrent project.
 - [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) by Microsoft (MIT).
-
-Because the Web UI files come from qBittorrent, this repository is also released under the
-**GPL-2.0-or-later** license. Add a `LICENSE` file with the GPL text to the repo.
