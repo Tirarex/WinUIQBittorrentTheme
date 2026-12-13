@@ -1,0 +1,2239 @@
+/* Adaptive color palette */
+
+/* Default rules */
+:root {
+    --color-accent-blue: hsl(210deg 65% 55%);
+    --color-text-blue: hsl(210deg 100% 55%);
+    --color-text-orange: hsl(26deg 100% 45%);
+    --color-text-red: hsl(0deg 100% 65%);
+    --color-text-green: hsl(110deg 94% 27%);
+    --color-text-white: hsl(0deg 0% 100%);
+    --color-text-disabled: hsl(0deg 0% 60%);
+    --color-text-default: hsl(0deg 0% 33%);
+    --color-background-primary: hsl(0deg 0% 100%);
+    --color-background-blue: hsl(210deg 65% 55%);
+    --color-background-popup: hsl(0deg 0% 100%);
+    --color-background-default: hsl(0deg 0% 94%);
+    --color-background-hover: hsl(26deg 80% 60%);
+    --color-border-blue: hsl(210deg 42% 48%);
+    --color-border-default: hsl(0deg 0% 85%);
+    --color-icon-hover: brightness(0) invert(100%) sepia(100%) saturate(0%)
+        hue-rotate(108deg) brightness(104%) contrast(104%);
+
+    & #torrentTrackersTableDiv tr {
+        --color-tracker-disabled: hsl(240deg 4% 46%);
+        --color-tracker-not-contacted: hsl(32deg 95% 44%);
+        --color-tracker-working: hsl(142deg 76% 36%);
+        --color-tracker-updating: hsl(210deg 100% 55%);
+        --color-tracker-not-working: hsl(0deg 100% 65%);
+    }
+
+    &:not(.dark) {
+        color-scheme: light;
+    }
+
+    &.dark {
+        --color-accent-blue: hsl(210deg 42% 48%);
+        --color-text-blue: hsl(210deg 88.1% 73.5%);
+        --color-text-orange: hsl(26deg 65% 70%);
+        --color-text-default: hsl(0deg 0% 90%);
+        --color-background-primary: hsl(0deg 0% 7%);
+        --color-background-blue: hsl(210deg 42% 48%);
+        --color-background-popup: hsl(0deg 0% 20%);
+        --color-background-default: hsl(0deg 0% 25%);
+        --color-background-hover: hsl(26deg 50% 55%);
+        --color-border-default: hsl(0deg 0% 33%);
+
+        & #torrentTrackersTableDiv tr {
+            --color-tracker-disabled: hsl(240deg 6% 83%);
+            --color-tracker-not-contacted: hsl(39deg 100% 72%);
+            --color-tracker-working: hsl(142deg 69% 58%);
+            --color-tracker-updating: hsl(210deg 88.1% 73.5%);
+            --color-tracker-not-working: hsl(0deg 100% 71%);
+        }
+
+        color-scheme: dark;
+
+        #rssButtonBar img,
+        #startSearchButton img,
+        #manageSearchPlugins img {
+            filter: brightness(0) saturate(100%) invert(100%) sepia(0%)
+                saturate(1%) hue-rotate(156deg) brightness(106%) contrast(101%);
+        }
+    }
+}
+
+/* Reset */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+}
+
+input,
+button,
+textarea,
+select {
+    font: inherit;
+}
+
+a img,
+:link img,
+:visited img {
+    border: none;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+/* Scrollbars */
+
+@supports (scrollbar-width: auto) and (selector(::-webkit-scrollbar)) {
+    :root[slick-uniqueid], /* targets iframe mocha dialogs */
+    .dynamicTableDiv,
+    .mochaContentWrapper,
+    .panel,
+    .scrollableMenu,
+    #rssDetailsView {
+        scrollbar-width: thin;
+    }
+}
+
+/* Forms */
+
+input[type="search"],
+input[type="text"],
+input[type="number"],
+input[type="password"],
+input[type="button"],
+button,
+textarea,
+select {
+    border: 1px solid var(--color-border-default);
+    border-radius: 3px;
+    color: var(--color-text-default);
+    padding: 3px;
+}
+
+select {
+    padding: 4px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--color-accent-blue);
+    margin: 3px 3px 3px 4px;
+}
+
+input[type="range"] {
+    accent-color: var(--color-accent-blue);
+}
+
+input[type="button"],
+input[type="submit"],
+button {
+    cursor: pointer;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+button:disabled {
+    cursor: initial;
+}
+
+:focus {
+    outline: none;
+}
+
+/* Structure */
+
+body {
+    background-color: var(--color-background-primary);
+    color: var(--color-text-default);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+:root.compact body {
+    --icon-size: 13px;
+
+    line-height: 1.2;
+}
+
+/* targets dialog windows loaded via iframes */
+body:not(:has(#desktop)) {
+    background-color: var(--color-background-popup);
+}
+
+.aside {
+    width: 300px;
+}
+
+.invisible {
+    display: none;
+}
+
+/* Typography */
+
+h2,
+h3,
+h4 {
+    font-size: 12px;
+    font-weight: bold;
+    padding: 0 0 5px;
+}
+
+h2 {
+    color: var(--color-text-default);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#mochaPage h3 {
+    border-bottom: 1px solid var(--color-border-default);
+    display: block;
+    font-size: 12px;
+    margin: 0 0 8px;
+    padding: 6px 0;
+}
+
+#error_div,
+#rename_error {
+    color: var(--color-text-red);
+    float: left;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+h4 {
+    font-size: 11px;
+}
+
+a {
+    color: var(--color-text-orange);
+    cursor: pointer;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+p {
+    padding: 0 0 9px;
+}
+
+/* List Elements */
+
+dt {
+    font-weight: bold;
+}
+
+dd {
+    padding: 0 0 9px;
+}
+
+/* Forms */
+
+fieldset {
+    border: 1px solid var(--color-border-default);
+    border-radius: 1px;
+    margin: 0 2px;
+}
+
+/* Code */
+
+pre {
+    background-color: var(--color-background-default);
+    border: 1px solid var(--color-border-default);
+    color: var(--color-text-green);
+    display: block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11px;
+    margin: 0 0 10px;
+    max-height: 250px;
+    overflow: auto;
+    padding: 10px;
+}
+
+/* Dividers */
+
+hr {
+    background-color: var(--color-background-default);
+    border: 0;
+    color: var(--color-text-default);
+    height: 1px;
+    margin-bottom: 6px;
+}
+
+.vcenter {
+    vertical-align: middle;
+}
+
+#urls {
+    height: 100%;
+    width: 90%;
+}
+
+#trackersUrls {
+    display: block;
+    height: 100%;
+    margin: 0 auto 10px;
+    width: 90%;
+}
+
+#Filters {
+    overflow-x: hidden !important; /* override for default mocha inline style */
+}
+
+#Filters ul img {
+    height: 16px;
+    width: 16px;
+}
+
+#properties {
+    background-color: var(--color-background-default);
+}
+
+a.propButton {
+    border: 1px solid rgb(85 81 91);
+    margin-left: 3px;
+    margin-right: 3px;
+    padding: 2px;
+}
+
+a.propButton img {
+    margin-bottom: -4px;
+}
+
+.scrollableMenu {
+    overflow: hidden auto;
+}
+
+.propertiesTabContent {
+    height: 100%;
+
+    > div {
+        height: 100%;
+    }
+}
+
+/* context menu specific */
+
+.contextMenu {
+    background-color: var(--color-background-default);
+    border: 1px solid var(--color-border-default);
+    display: none;
+    opacity: 0;
+    padding: 0;
+    transition:
+        opacity 0.2s ease-in-out,
+        visibility 0.2s ease-in-out;
+    visibility: hidden;
+}
+
+.contextMenu.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.contextMenu .separator {
+    border-top: 1px solid var(--color-border-default);
+}
+
+.contextMenu .separatorBottom {
+    border-bottom: 1px solid var(--color-border-default);
+}
+
+.contextMenu li {
+    padding: 0;
+    user-select: none;
+}
+
+.contextMenu li.disabled {
+    background-color: transparent;
+    cursor: default;
+    opacity: 0.5;
+}
+
+.contextMenu li.disabled a {
+    pointer-events: none;
+}
+
+.contextMenu li a {
+    align-items: center;
+    color: var(--color-text-default);
+    display: flex;
+    gap: 2px;
+    padding: 5px 20px 5px 5px;
+    position: relative;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.contextMenu li a:hover {
+    background-color: var(--color-background-hover);
+    color: var(--color-text-white);
+}
+
+.contextMenu li a:hover img:not(.highlightedCategoryIcon) {
+    filter: var(--color-icon-hover);
+}
+
+.contextMenu li ul {
+    background: var(--color-background-default);
+    border: 1px solid var(--color-border-default);
+    left: -999em;
+    margin: -29px 0 0 100%;
+    padding: 0;
+    position: absolute;
+    width: max-content;
+    z-index: 8000;
+}
+
+.contextMenu li ul li a {
+    position: relative;
+}
+
+.contextMenu li:not(.disabled) .arrow-right::after {
+    border: solid currentcolor;
+    border-width: 0 2px 2px 0;
+    content: "";
+    display: inline-block;
+    padding: 2px;
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: rotate(-45deg) translateY(-50%);
+}
+
+.contextMenu li:not(.disabled):hover > ul {
+    /* lists nested under hovered list items */
+    left: auto;
+}
+
+.contextMenu li img {
+    height: 16px;
+    margin-right: 0.5em;
+    width: 16px;
+}
+
+.contextMenu li input[type="checkbox"] {
+    margin: 0 0.5em 0 0;
+    width: 16px;
+}
+
+#contextCategoryList img {
+    border: 1px solid transparent;
+    box-sizing: content-box;
+    padding: 1px;
+}
+
+#contextCategoryList img.highlightedCategoryIcon {
+    background-color: hsl(213deg 94% 86%);
+}
+
+/* Sliders */
+
+.slider {
+    font-size: 12px;
+    font-weight: bold;
+    margin: 4px;
+    position: relative;
+}
+
+.update {
+    padding-bottom: 5px;
+}
+
+.mochaToolButton {
+    margin-right: 10px;
+}
+
+/* Mocha Customization */
+
+#mochaToolbar {
+    height: auto !important;
+    margin-top: 5px;
+    overflow-y: hidden;
+    position: relative;
+}
+
+#mochaToolbar .divider {
+    background-image: url("../images/toolbox-divider.svg");
+    background-position: left center;
+    background-repeat: no-repeat;
+    padding-left: 14px;
+    padding-top: 15px;
+}
+
+.MyMenuIcon {
+    margin: 0 6px -3px -18px;
+}
+
+#mainWindowTabs {
+    float: right;
+    margin: 4px 5px 0 0;
+}
+
+#torrentsFilterToolbar {
+    display: inline-block;
+    vertical-align: top;
+}
+
+#torrentsFilterToolbar.invisible {
+    display: none;
+}
+
+#torrentsFilterInput {
+    background-color: var(--color-background-default);
+    background-image: url("../images/edit-find.svg");
+    background-position: 2px;
+    background-repeat: no-repeat;
+    background-size: 1.5em;
+    border: 1px solid var(--color-border-default);
+    border-radius: 3px;
+    min-width: 170px;
+    padding: 2px 2px 2px 25px;
+}
+
+#torrentsFilterRegexBox {
+    display: none;
+}
+
+#torrentsFilterRegexBox + label {
+    background-image: url("../images/regex.svg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 1.5em;
+    border: 1px solid var(--color-border-default);
+    border-radius: 4px;
+    cursor: pointer;
+    display: inline-block;
+    height: 26px;
+    margin-bottom: -9px;
+    width: 26px;
+}
+
+#torrentsFilterRegexBox:checked + label {
+    background-color: var(--color-background-default);
+    background-image: url("../images/regex.svg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 1.5em;
+    border: 1px solid var(--color-accent-blue);
+    border-radius: 4px;
+    display: inline-block;
+    height: 26px;
+    margin-bottom: -9px;
+    width: 26px;
+}
+
+#torrentsFilterSelect {
+    padding: 2px 4px;
+}
+
+#torrentFilesFilterToolbar {
+    float: right;
+    margin-right: 5px;
+}
+
+#torrentFilesFilterInput {
+    background-image: url("../images/edit-find.svg");
+    background-position: 1px;
+    background-repeat: no-repeat;
+    background-size: 1.5em;
+    margin-top: -1px;
+    padding-bottom: 1px;
+    padding-left: 2em;
+    padding-top: 1px;
+    width: 190px;
+}
+
+fieldset.settings {
+    border: 1px solid var(--color-border-default);
+    padding: 4px 4px 6px 6px;
+}
+
+fieldset.settings legend {
+    font-weight: bold;
+    margin-left: 8px;
+    padding: 4px;
+}
+
+fieldset.settings label {
+    padding: 2px;
+}
+
+fieldset.settings + div.formRow {
+    margin-top: 10px;
+}
+
+div.formRow {
+    clear: left;
+    display: block;
+}
+
+.filterTitle {
+    cursor: pointer;
+    display: flex;
+    font-weight: bold;
+    gap: 4px;
+    overflow: hidden;
+    padding: 4px 0 4px 6px;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.filterTitle img {
+    height: 16px;
+    padding: 2px;
+    width: 16px;
+}
+
+.collapsedCategory > ul {
+    display: none;
+}
+
+.collapsedCategory .categoryToggle,
+.filterTitle img.rotate {
+    transform: rotate(-90deg);
+}
+
+ul.filterList {
+    margin: 0;
+    padding-left: 0;
+}
+
+ul.filterList span.link:hover :is(img, button),
+ul.filterList .selectedFilter > .link :is(img, button) {
+    filter: var(--color-icon-hover);
+}
+
+ul.filterList span.link {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    gap: 5px;
+    overflow: hidden;
+    padding: 4px 6px;
+    white-space: nowrap;
+}
+
+ul.filterList span.link:hover {
+    background-color: var(--color-background-hover);
+    color: var(--color-text-white);
+}
+
+span.link :last-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+span.link :is(img, button) {
+    flex-shrink: 0;
+}
+
+.selectedFilter > span.link {
+    background-color: var(--color-background-blue);
+    color: var(--color-text-white);
+}
+
+.subcategories,
+.subcategories ul {
+    margin: 0;
+    padding: 0;
+}
+
+.subcategories .categoryToggle {
+    display: inline-block;
+    visibility: hidden;
+}
+
+.categoryToggle {
+    background: url("../images/go-down.svg") center center / 10px no-repeat
+        transparent;
+    border: none;
+    display: none;
+    height: 16px;
+    margin-right: -2px;
+    padding: 2px;
+    transition: transform 0.3s;
+    width: 16px;
+}
+
+td.generalLabel {
+    text-align: right;
+    vertical-align: top;
+    white-space: nowrap;
+    width: 1px;
+}
+
+td.fullWidth {
+    box-sizing: border-box;
+    max-width: none;
+    width: 100%;
+    word-break: break-all;
+}
+
+td.noWrap {
+    white-space: nowrap;
+}
+
+#tristateCb {
+    margin-bottom: 0;
+    margin-top: 0;
+}
+
+.filesTableCollapseIcon {
+    cursor: pointer;
+    height: var(--icon-size, 15px);
+    margin-right: 5px;
+    vertical-align: top;
+    width: var(--icon-size, 15px);
+}
+
+.filesTableCollapseIcon.rotate {
+    transform: rotate(270deg);
+}
+
+.unselectable {
+    -webkit-touch-callout: none;
+    user-select: none;
+}
+
+#propGeneral {
+    padding: 2px;
+}
+
+#propBarsWrapper {
+    align-items: center;
+    display: grid;
+    gap: 4px 8px;
+    grid-template-columns: auto 1fr auto;
+    height: auto;
+    margin: 5px 2px;
+}
+
+#propAvailabilityWrapper {
+    display: contents;
+}
+
+.propBarLabel {
+    text-align: right;
+}
+
+#watched_folders_tab {
+    border-collapse: collapse;
+}
+
+#watched_folders_tab td,
+#watched_folders_tab th {
+    border: 1px solid black;
+    padding: 2px 4px;
+}
+
+.select-watched-folder-editable {
+    border: 1px solid var(--color-border-default);
+    height: 22px;
+    position: relative;
+    width: 160px;
+}
+
+.select-watched-folder-editable select {
+    border: none;
+    bottom: 0;
+    left: 0;
+    padding: 0;
+    position: absolute;
+    top: 0;
+    width: 158px;
+}
+
+.select-watched-folder-editable input {
+    border: none;
+    left: 0;
+    padding: 0;
+    position: absolute;
+    top: 0;
+    width: 140px;
+}
+
+.select-watched-folder-editable select:focus,
+.select-editable input:focus {
+    outline: none;
+}
+
+/*
+ * Workaround to prevent the transfer list from
+ * disappearing when zooming in the browser.
+ */
+#filtersColumn_handle {
+    margin-left: -1px;
+}
+
+.combo_priority {
+    font-size: 1em;
+    height: 1.5em;
+    padding: 0 6px;
+    vertical-align: top;
+}
+
+td.statusBarSeparator {
+    background-image: url("../images/toolbox-divider.svg");
+    background-position: center 1px;
+    background-repeat: no-repeat;
+    background-size: 2px 18px;
+    width: 24px;
+}
+
+/* Statistics window */
+#statisticsContent {
+    & table {
+        background-color: var(--color-background-default);
+        border-radius: 6px;
+        margin-bottom: 6px;
+        padding: 6px 10px;
+
+        & .statisticsValue {
+            text-align: right;
+        }
+    }
+
+    & h3 {
+        color: var(--color-text-default);
+        margin-bottom: 1px;
+        padding: 2px;
+    }
+}
+
+/* Search tab */
+
+#SearchPanel,
+#SearchPanel_wrapper,
+#SearchPanel_pad {
+    height: inherit;
+}
+
+#searchResults {
+    height: 100%;
+    padding: 0 20px;
+}
+
+#searchResultsTableContainer {
+    height: calc(100% - 177px);
+    overflow: auto;
+}
+
+#searchResults .numSearchResults {
+    font-style: italic;
+}
+
+.red {
+    color: var(--color-text-red);
+}
+
+.green {
+    color: var(--color-text-green);
+}
+
+#torrentFilesTableDiv .dynamicTable tr.nonAlt:hover,
+#addTorrentFilesTableDiv .dynamicTable tr.nonAlt:hover {
+    background-color: var(--color-background-hover);
+    color: var(--color-text-white);
+}
+
+/* Modals */
+.modalDialog .mochaContent.pad {
+    display: flex !important; /* override for default mocha inline style */
+    flex-direction: column;
+    height: 100%;
+}
+
+.modalDialog .mochaContent.pad > :last-child {
+    align-self: flex-end;
+}
+
+.modalDialog .mochaContent.pad > :first-child {
+    margin: auto 0;
+}
+
+#rememberBtn {
+    background: url("../images/object-locked.svg") center center / 24px
+        no-repeat var(--color-background-popup);
+    height: 38px;
+    padding: 4px 6px;
+    width: 38px;
+}
+
+#rememberBtn.disabled {
+    filter: grayscale(100%);
+}
+
+#deleteFromDiskCB {
+    margin: 0 2px 0 0;
+    vertical-align: -1px;
+}
+
+.dialogMessage {
+    overflow-wrap: anywhere;
+}
+
+.genericConfirmGrid,
+.confirmDeletionGrid {
+    align-items: center;
+    display: grid;
+    gap: 3px 4px;
+    grid-template-columns: max-content 1fr;
+    margin-bottom: 10px;
+}
+
+.confirmGridItem,
+.deletionGridItem {
+    padding: 3px;
+}
+
+.deletionGridItem:first-child {
+    justify-self: center;
+}
+
+.confirmWarning,
+.confirmDialogWarning {
+    background: url("../images/dialog-warning.svg") center center no-repeat;
+    height: 38px;
+    width: 38px;
+}
+
+.confirmWarning {
+    background-image: url("../images/help-about.svg");
+}
+/* ==========================================================================
+   qBittorrent WebUI — WinUI 3 / Windows 11 theme
+   Fluent 2 colors, Segoe UI Variable, Mica surfaces, acrylic menus,
+   rounded controls, accent selection pill, thin overlay scrollbars.
+   Works in light and dark (qBittorrent's own theme switch).
+   Selectors use the :root prefix to beat later-loaded Layout/Window CSS.
+   ========================================================================== */
+
+/* ---------- Design tokens ------------------------------------------------ */
+:root {
+    --win-font: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI",
+        system-ui, -apple-system, "Inter", "Roboto", sans-serif;
+    --win-radius: 4px;
+    --win-radius-lg: 8px;
+    --win-ease: cubic-bezier(0.1, 0.9, 0.2, 1);
+
+    --win-accent: #0067c0;
+    --win-accent-hover: #1975c5;
+    --win-accent-press: #3183ca;
+    --win-on-accent: #ffffff;
+    --win-subtle: rgb(0 0 0 / 3.7%);
+    --win-subtle-hover: rgb(0 0 0 / 6%);
+    --win-selected: rgb(0 103 192 / 12%);
+    --win-selected-hover: rgb(0 103 192 / 17%);
+    --win-control: rgb(255 255 255 / 70%);
+    --win-control-hover: rgb(249 249 249 / 50%);
+    --win-control-press: rgb(249 249 249 / 30%);
+    --win-stroke: rgb(0 0 0 / 7.8%);
+    --win-stroke-strong: rgb(0 0 0 / 16%);
+    --win-text-secondary: rgb(0 0 0 / 60.6%);
+    --win-acrylic: rgb(252 252 252 / 82%);
+    --win-shadow-flyout: 0 8px 16px rgb(0 0 0 / 14%), 0 0 1px rgb(0 0 0 / 22%);
+    --win-shadow-dialog: 0 32px 64px rgb(0 0 0 / 28%), 0 0 1px rgb(0 0 0 / 30%);
+
+    /* override qBittorrent palette */
+    --color-accent-blue: var(--win-accent);
+    --color-background-blue: var(--win-accent);
+    --color-border-blue: var(--win-accent);
+    --color-text-blue: #005fb8;
+    --color-text-orange: #9d5d00;
+    --color-text-red: #c42b1c;
+    --color-text-green: #0f7b0f;
+    --color-text-default: #1b1b1b;
+    --color-text-disabled: rgb(0 0 0 / 36%);
+    --color-background-primary: #fbfbfb;   /* content card */
+    --color-background-default: #f3f3f3;   /* Mica base */
+    --color-background-popup: #f9f9f9;     /* dialogs */
+    --color-background-hover: var(--win-subtle-hover);
+    --color-border-default: rgb(0 0 0 / 9%);
+    --color-icon-hover: none;              /* keep colored Fluent icons on hover */
+}
+
+:root.dark {
+    --win-accent: #4cc2ff;
+    --win-accent-hover: #47b1e8;
+    --win-accent-press: #42a1d2;
+    --win-on-accent: #000000;
+    --win-subtle: rgb(255 255 255 / 4.3%);
+    --win-subtle-hover: rgb(255 255 255 / 7%);
+    --win-selected: rgb(76 194 255 / 14%);
+    --win-selected-hover: rgb(76 194 255 / 20%);
+    --win-control: rgb(255 255 255 / 6%);
+    --win-control-hover: rgb(255 255 255 / 8%);
+    --win-control-press: rgb(255 255 255 / 3%);
+    --win-stroke: rgb(255 255 255 / 8%);
+    --win-stroke-strong: rgb(255 255 255 / 16%);
+    --win-text-secondary: rgb(255 255 255 / 78%);
+    --win-acrylic: rgb(44 44 44 / 82%);
+    --win-shadow-flyout: 0 8px 16px rgb(0 0 0 / 36%), 0 0 1px rgb(0 0 0 / 50%);
+    --win-shadow-dialog: 0 32px 64px rgb(0 0 0 / 55%), 0 0 1px rgb(0 0 0 / 60%);
+
+    --color-accent-blue: var(--win-accent);
+    --color-background-blue: #0f6cbd;      /* progress fill: white text stays readable */
+    --color-border-blue: var(--win-accent);
+    --color-text-blue: #60cdff;
+    --color-text-orange: #fce100;
+    --color-text-red: #ff99a4;
+    --color-text-green: #6ccb5f;
+    --color-text-default: #ffffff;
+    --color-text-disabled: rgb(255 255 255 / 36%);
+    --color-background-primary: #272727;
+    --color-background-default: #202020;
+    --color-background-popup: #2b2b2b;
+    --color-border-default: rgb(255 255 255 / 8%);
+}
+
+/* ---------- Base ---------------------------------------------------------- */
+:root body {
+    font-family: var(--win-font);
+    font-size: 13px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+:root a { color: var(--color-text-blue); }
+:root a:hover { text-decoration: underline; }
+
+:root h2, :root h3, :root h4 { font-weight: 600; }
+
+:root :focus-visible {
+    outline: 2px solid var(--win-accent);
+    outline-offset: 1px;
+    border-radius: var(--win-radius);
+}
+
+:root ::selection { background: var(--win-accent); color: var(--win-on-accent); }
+
+:root hr { border: 0; border-top: 1px solid var(--win-stroke); }
+
+:root fieldset {
+    border: 1px solid var(--win-stroke);
+    border-radius: var(--win-radius-lg);
+    background: var(--win-subtle);
+}
+:root legend { font-weight: 600; padding: 0 6px; }
+
+/* ---------- Scrollbars (thin, rounded, Win11 style) ---------------------- */
+:root * { scrollbar-width: thin; scrollbar-color: rgb(128 128 128 / 55%) transparent; }
+:root ::-webkit-scrollbar { width: 14px; height: 14px; background: transparent; }
+:root ::-webkit-scrollbar-track { background: transparent; }
+:root ::-webkit-scrollbar-thumb {
+    background: rgb(128 128 128 / 50%);
+    border: 4px solid transparent;
+    border-radius: 8px;
+    background-clip: content-box;
+    min-height: 36px;
+}
+:root ::-webkit-scrollbar-thumb:hover { background-color: rgb(128 128 128 / 80%); border-width: 3px; }
+:root ::-webkit-scrollbar-corner { background: transparent; }
+
+/* ---------- Buttons ------------------------------------------------------- */
+:root input[type="button"],
+:root input[type="submit"],
+:root button {
+    background: var(--win-control);
+    color: var(--color-text-default);
+    border: 1px solid var(--win-stroke);
+    border-bottom-color: var(--win-stroke-strong);
+    border-radius: var(--win-radius);
+    padding: 4px 14px;
+    min-height: 28px;
+    box-shadow: 0 1px 0 rgb(0 0 0 / 2%);
+    transition: background-color 0.1s linear, border-color 0.1s linear;
+}
+:root :is(input[type="button"], input[type="submit"], button):hover {
+    background: var(--win-control-hover);
+}
+:root :is(input[type="button"], input[type="submit"], button):active {
+    background: var(--win-control-press);
+    color: var(--win-text-secondary);
+    border-bottom-color: var(--win-stroke);
+}
+:root :is(input[type="button"], input[type="submit"], button):disabled {
+    color: var(--color-text-disabled);
+    background: var(--win-subtle);
+    border-color: var(--win-stroke);
+}
+
+/* Primary (accent) button */
+:root input[type="submit"] {
+    background: var(--win-accent);
+    color: var(--win-on-accent);
+    border-color: rgb(255 255 255 / 8%);
+    border-bottom-color: rgb(0 0 0 / 40%);
+}
+:root input[type="submit"]:hover { background: var(--win-accent-hover); }
+:root input[type="submit"]:active {
+    background: var(--win-accent-press);
+    color: rgb(255 255 255 / 70%);
+}
+:root.dark input[type="submit"]:active { color: rgb(0 0 0 / 70%); }
+
+/* ---------- Text inputs / select (bottom accent line on focus) ------------ */
+:root input[type="search"],
+:root input[type="text"],
+:root input[type="number"],
+:root input[type="password"],
+:root textarea,
+:root select {
+    background-color: var(--win-control);
+    border: 1px solid var(--win-stroke);
+    border-bottom-color: var(--win-stroke-strong);
+    border-radius: var(--win-radius);
+    padding: 4px 8px;
+    min-height: 30px;
+    color: var(--color-text-default);
+    transition: background-color 0.1s linear;
+}
+:root :is(input[type="search"], input[type="text"], input[type="number"], input[type="password"], textarea, select):hover {
+    background-color: var(--win-control-hover);
+}
+:root :is(input[type="search"], input[type="text"], input[type="number"], input[type="password"], textarea, select):focus {
+    outline: none;
+    background-color: var(--color-background-primary);
+    border-bottom-color: var(--win-accent);
+    box-shadow: inset 0 -1px 0 var(--win-accent);
+}
+:root :is(input, textarea, select):disabled { opacity: 0.45; }
+:root select { padding-right: 6px; }
+:root option { background: var(--color-background-popup); color: var(--color-text-default); }
+
+:root input[type="checkbox"],
+:root input[type="radio"] { accent-color: var(--win-accent); width: 15px; height: 15px; vertical-align: -3px; }
+:root input[type="range"] { accent-color: var(--win-accent); }
+
+/* ---------- Top menu bar -------------------------------------------------- */
+:root #desktopNavbar {
+    background: transparent;
+    padding: 3px 6px 0;
+}
+:root #desktopNavbar ul { font-size: 13px; }
+:root #desktopNavbar > ul > li > a {
+    border-radius: var(--win-radius);
+    margin: 0 1px;
+    padding: 4px 10px;
+    transition: background-color 0.1s linear;
+}
+:root #desktopNavbar ul li a:hover,
+:root #desktopNavbar li:hover > a {
+    background: var(--win-subtle-hover);
+    color: var(--color-text-default);
+}
+
+/* ---------- Flyouts: acrylic context menus & navbar drop-downs ------------ */
+:root #desktopNavbar li ul,
+:root .contextMenu,
+:root .contextMenu li ul {
+    background: var(--win-acrylic);
+    -webkit-backdrop-filter: blur(30px) saturate(150%);
+    backdrop-filter: blur(30px) saturate(150%);
+    border: 1px solid var(--win-stroke-strong);
+    border-radius: var(--win-radius-lg);
+    box-shadow: var(--win-shadow-flyout);
+    padding: 4px 0;
+}
+:root .contextMenu {
+    transform: translateY(-4px) scale(0.98);
+    transform-origin: top left;
+    transition: opacity 0.14s var(--win-ease), transform 0.14s var(--win-ease), visibility 0.14s;
+}
+:root .contextMenu.visible { transform: none; }
+
+:root .contextMenu li a,
+:root #desktopNavbar li ul li a,
+:root #desktopNavbar li ul li div.anchor {
+    border-radius: var(--win-radius);
+    margin: 1px 4px;
+    padding: 6px 28px 6px 10px;
+    gap: 8px;
+    color: var(--color-text-default);
+    transition: background-color 0.1s linear;
+}
+:root .contextMenu li a:hover,
+:root #desktopNavbar li ul li a:hover,
+:root #desktopNavbar li ul li div.anchor:hover {
+    background: var(--win-subtle-hover);
+    color: var(--color-text-default);
+}
+:root .contextMenu li img { margin-right: 0; width: 16px; height: 16px; }
+:root .contextMenu .separator,
+:root li.divider { border-top: 1px solid var(--win-stroke); margin: 4px 0; }
+:root .contextMenu li.disabled { opacity: 0.4; }
+:root .contextMenu li:not(.disabled) .arrow-right::after,
+:root #desktopNavbar ul li a.arrow-right::after {
+    border-width: 0 1.5px 1.5px 0;
+    opacity: 0.7;
+}
+
+/* ---------- Toolbar & icon buttons --------------------------------------- */
+:root #mochaToolbar { margin-top: 2px; padding: 2px 4px; }
+:root .mochaToolButton { margin-right: 4px; }
+:root .iconWrapper,
+:root .toolbox .iconWrapper {
+    border: 1px solid transparent;
+    border-radius: var(--win-radius);
+    height: 28px;
+    min-width: 28px;
+    transition: background-color 0.1s linear;
+}
+:root .iconWrapper img { padding: 5px; width: 28px; height: 28px; }
+:root .iconWrapper:hover {
+    background: var(--win-subtle-hover);
+    border: 1px solid transparent;
+}
+:root .iconWrapper:active { background: var(--win-subtle); }
+:root .iconWrapper img.disabled { opacity: 0.35; filter: grayscale(1); }
+
+/* ---------- Pivot tabs (main window + properties) ------------------------- */
+:root .tab-menu { font-size: 13px; gap: 2px; padding: 0 4px; }
+:root .tab-menu li a {
+    background: transparent;
+    border-radius: var(--win-radius);
+    color: var(--win-text-secondary);
+    margin: 0;
+    padding: 5px 10px;
+    position: relative;
+    transition: background-color 0.1s linear, color 0.1s linear;
+}
+:root .tab-menu li:first-child a { margin-left: 0; }
+:root .tab-menu li:hover a { background: var(--win-subtle-hover); color: var(--color-text-default); }
+:root .tab-menu li.selected a {
+    background: var(--win-subtle);
+    color: var(--color-text-default);
+    font-weight: 600;
+}
+:root .tab-menu li.selected a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 16px;
+    height: 3px;
+    margin-left: -8px;
+    border-radius: 3px;
+    background: var(--win-accent);
+}
+:root .tab-menu .selected img,
+:root .tab-menu li:hover img { filter: none; }
+
+/* ---------- Filter / search box in toolbar ------------------------------- */
+:root #torrentsFilterInput {
+    background-color: var(--win-control);
+    background-position: 8px center;
+    background-size: 16px;
+    border-radius: var(--win-radius);
+    min-width: 200px;
+    padding: 4px 8px 4px 30px;
+}
+:root #torrentsFilterRegexBox + label,
+:root #torrentsFilterRegexBox:checked + label {
+    border-radius: var(--win-radius);
+    border: 1px solid var(--win-stroke);
+    background-size: 16px;
+    height: 30px;
+    width: 30px;
+    margin-bottom: -10px;
+}
+:root #torrentsFilterRegexBox:checked + label {
+    background-color: var(--win-selected);
+    border-color: var(--win-accent);
+}
+:root #torrentFilesFilterInput { background-size: 16px; background-position: 7px center; padding-left: 28px; }
+
+/* ---------- Layout surfaces ---------------------------------------------- */
+:root #desktop { background: var(--color-background-default); }
+:root #pageWrapper { border: 0; background: var(--color-background-default); }
+:root .panel { border-bottom: 1px solid var(--win-stroke); }
+:root .panel-header { background: transparent; border-bottom: 1px solid var(--win-stroke); }
+:root .panel-header h2 { font-size: 13px; font-weight: 600; }
+:root .column { background: transparent; }
+:root .horizontalHandle, :root .columnHandle { background: transparent; }
+:root .horizontalHandle:hover, :root .columnHandle:hover { background: var(--win-selected); }
+
+/* Sidebar filters */
+:root #Filters ul li a,
+:root #Filters li > a {
+    border-radius: var(--win-radius);
+    margin: 1px 4px;
+    padding: 4px 8px;
+    transition: background-color 0.1s linear;
+}
+:root #Filters li:hover > a { background: var(--win-subtle-hover); }
+:root #Filters li.selected > a {
+    background: var(--win-subtle-hover);
+    color: var(--color-text-default);
+    position: relative;
+    font-weight: 600;
+}
+:root #Filters li.selected > a::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 3px;
+    height: 16px;
+    margin-top: -8px;
+    border-radius: 3px;
+    background: var(--win-accent);
+}
+:root #Filters ul img { width: 16px; height: 16px; }
+
+/* ---------- Data tables --------------------------------------------------- */
+:root .dynamicTableDiv,
+:root #transferList { background: var(--color-background-primary); }
+
+:root .dynamicTableFixedHeaderDiv table { background: var(--color-background-primary); }
+:root .dynamicTable th {
+    border-right: 1px solid var(--win-stroke);
+    color: var(--win-text-secondary);
+    font-size: 12px;
+    font-weight: 400;
+    padding: 7px 8px;
+    transition: background-color 0.1s linear;
+}
+:root .dynamicTable th:hover { background-color: var(--win-subtle-hover); color: var(--color-text-default); }
+:root .dynamicTable th.sorted { color: var(--color-text-default); background-size: 10px; opacity: 1; }
+:root #torrentsTableFixedHeaderDiv,
+:root #propertiesPanel .dynamicTableFixedHeaderDiv { border-bottom: 1px solid var(--win-stroke); }
+
+:root .dynamicTable td { padding: 6px 8px; }
+:root #transferList .dynamicTable td { padding: 5px 8px; }
+:root.compact .dynamicTable td { padding-top: 3px; padding-bottom: 3px; }
+
+:root .altRowColors tbody tr:nth-child(odd of :not(.invisible)) { background: var(--win-subtle); }
+:root .dynamicTableDiv table.dynamicTable tbody tr {
+    transition: background-color 0.1s linear;
+}
+:root .dynamicTableDiv table.dynamicTable tbody tr:hover {
+    background-color: var(--win-subtle-hover);
+    color: var(--color-text-default);
+}
+:root .dynamicTableDiv table.dynamicTable tbody tr.selected {
+    background-color: var(--win-selected);
+    color: var(--color-text-default);
+}
+:root .dynamicTableDiv table.dynamicTable tbody tr.selected:hover {
+    background-color: var(--win-selected-hover);
+}
+/* WinUI selection indicator */
+:root .dynamicTable tbody tr.selected td:first-child { box-shadow: inset 3px 0 0 var(--win-accent); }
+
+:root .dynamicTable tr:is(:hover, .selected) img:not(.flags) { filter: none; }
+:root #transferList .stateIcon { margin-left: 0; padding-left: 1.75em; }
+
+/* Progress bar (custom element, inline styles → need !important) */
+:root progress-bar {
+    border-radius: 6px !important;
+    border-color: transparent !important;
+    overflow: hidden !important;
+    margin: 2px auto !important;
+    box-shadow: inset 0 0 0 1px var(--win-stroke);
+}
+
+/* ---------- Status bar ---------------------------------------------------- */
+:root #desktopFooterWrapper {
+    background: var(--color-background-default);
+    border-top: 1px solid var(--win-stroke);
+}
+:root #desktopFooter { font-family: var(--win-font); font-size: 12px; color: var(--win-text-secondary); padding: 3px 8px; }
+:root #desktopFooter img { height: 16px; width: 16px; vertical-align: -3px; }
+:root td.speedLabel { transition: color 0.1s linear; }
+:root td.speedLabel:hover { color: var(--color-text-default); }
+
+/* ---------- Dialogs (Mocha windows) -------------------------------------- */
+:root #modalOverlay {
+    background: rgb(0 0 0 / 32%);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+}
+:root :is(.mocha, .mochaOverlay) {
+    border-radius: var(--win-radius-lg);
+    background: var(--color-background-popup);
+}
+:root .mocha {
+    box-shadow: var(--win-shadow-dialog);
+    border: 1px solid var(--win-stroke-strong);
+}
+:root .mochaTitlebar {
+    background: var(--color-background-popup);
+    border-radius: var(--win-radius-lg) var(--win-radius-lg) 0 0;
+}
+:root .mochaTitlebar h3 {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px 8px;
+    line-height: 20px;
+}
+:root .mochaContentBorder { border-color: var(--win-stroke); }
+:root .mochaContentWrapper { background: var(--color-background-popup); font-size: 13px; }
+:root .mochaContent { padding: 14px 18px; }
+:root .mochaToolbarWrapper { background: var(--color-background-popup); }
+:root .mochaControls { top: 6px; right: 8px; }
+:root :is(.mochaCloseButton, .mochaMinimizeButton, .mochaMaximizeButton) {
+    border-radius: var(--win-radius);
+    transition: background-color 0.1s linear;
+}
+:root .mochaCloseButton:hover { background-color: #c42b1c; }
+:root .mochaMinimizeButton:hover,
+:root .mochaMaximizeButton:hover { background-color: var(--win-subtle-hover); }
+:root .modal2 { border: 0; }
+:root body:not(:has(#desktop)) { background: var(--color-background-popup); }
+
+/* Preferences left tabs / generic list-style tab menus inside dialogs */
+:root .toolbarTabs .tab-menu { flex-wrap: wrap; }
+
+/* ---------- Misc polish --------------------------------------------------- */
+:root pre,
+:root #rssDetailsView {
+    background: var(--win-subtle);
+    border: 1px solid var(--win-stroke);
+    border-radius: var(--win-radius);
+}
+:root #error_div,
+:root #rename_error { color: var(--color-text-red); font-weight: 600; }
+:root dt { font-weight: 600; }
+:root #torrentsFilterSelect { min-height: 30px; }
+
+/* subtle entrance for dialogs */
+@keyframes win-pop {
+    from { opacity: 0; transform: translateY(8px) scale(0.985); }
+    to   { opacity: 1; transform: none; }
+}
+:root .mocha[style*="display: block"],
+:root .mocha:not(.windowClosed) { animation: win-pop 0.2s var(--win-ease); }
+
+@media (prefers-reduced-motion: reduce) {
+    :root *, :root *::before, :root *::after { transition: none !important; animation: none !important; }
+}
+
+/* qBittorrent inverts these in dark mode; our icons are already colored */
+:root.dark :is(#rssButtonBar, #startSearchButton, #manageSearchPlugins) img { filter: none; }
+
+
+/* ==========================================================================
+   v2 — glass/Mica, settings cards, Win11 checkboxes, sidebar & titlebar fixes
+   ========================================================================== */
+:root {
+    --win-card: rgb(255 255 255 / 62%);
+    --win-dialog-glass: rgb(243 243 243 / 74%);
+    --win-check-border: rgb(0 0 0 / 56%);
+    --win-check-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='white' d='M13.86 3.66a.5.5 0 0 1-.02.7l-7.93 7.48a.6.6 0 0 1-.84-.02L2.4 9.1a.5.5 0 0 1 .72-.7l2.4 2.5 7.64-7.2a.5.5 0 0 1 .7.02Z'/%3E%3C/svg%3E");
+    --win-dash-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='white' d='M3 7.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1 0-1Z'/%3E%3C/svg%3E");
+    --win-bg-mica:
+        radial-gradient(1100px 700px at 0% 0%, rgb(0 120 212 / 15%), transparent 60%),
+        radial-gradient(900px 700px at 100% 100%, rgb(176 96 220 / 13%), transparent 60%);
+}
+:root.dark {
+    --win-card: rgb(39 39 39 / 66%);
+    --win-dialog-glass: rgb(32 32 32 / 72%);
+    --win-check-border: rgb(255 255 255 / 55%);
+    --win-check-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='black' d='M13.86 3.66a.5.5 0 0 1-.02.7l-7.93 7.48a.6.6 0 0 1-.84-.02L2.4 9.1a.5.5 0 0 1 .72-.7l2.4 2.5 7.64-7.2a.5.5 0 0 1 .7.02Z'/%3E%3C/svg%3E");
+    --win-dash-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='black' d='M3 7.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1 0-1Z'/%3E%3C/svg%3E");
+    --win-bg-mica:
+        radial-gradient(1100px 700px at 0% 0%, rgb(0 120 212 / 30%), transparent 60%),
+        radial-gradient(900px 700px at 100% 100%, rgb(124 64 190 / 26%), transparent 60%);
+}
+
+/* ---------- Mica background + glass surfaces (main window only) ---------- */
+:root:has(#desktop) {
+    background-color: var(--color-background-default);
+    background-image: var(--win-bg-mica);
+    background-attachment: fixed;
+}
+:root body { background: transparent; }
+:root :is(#desktop, #desktopHeader, #desktopNavbar, #pageWrapper, #desktopFooterWrapper, .column, .panelWrapper, .panel, .pad) {
+    background-color: transparent;
+}
+:root :is(.dynamicTableDiv, #propertiesPanel_pad, .propertiesTabContent) {
+    background: var(--win-card);
+    -webkit-backdrop-filter: blur(28px) saturate(140%);
+    backdrop-filter: blur(28px) saturate(140%);
+}
+:root .dynamicTableFixedHeaderDiv table { background: var(--win-card); }
+:root #desktopFooterWrapper {
+    background: var(--win-card);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    backdrop-filter: blur(24px) saturate(140%);
+}
+
+/* ---------- Sidebar (filters): real selector names ----------------------- */
+:root .filterTitle {
+    text-transform: none;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--win-text-secondary);
+    padding: 10px 12px 4px;
+}
+:root .filterTitle img { opacity: 0.7; }
+:root ul.filterList span.link {
+    border-radius: var(--win-radius);
+    margin: 1px 6px;
+    padding: 5px 8px;
+    position: relative;
+    transition: background-color 0.1s linear;
+}
+:root ul.filterList span.link:hover {
+    background-color: var(--win-subtle-hover);
+    color: var(--color-text-default);
+}
+:root .selectedFilter > span.link {
+    background-color: var(--win-subtle-hover);
+    color: var(--color-text-default);
+}
+:root .selectedFilter > span.link::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 3px;
+    height: 16px;
+    margin-top: -8px;
+    border-radius: 3px;
+    background: var(--win-accent);
+}
+:root ul.filterList span.link :is(img, button),
+:root .selectedFilter > span.link :is(img, button) { filter: none; }
+:root ul.filterList span.link img { width: 16px; height: 16px; }
+
+/* ---------- Window titlebar: Mocha fixes it to 25px, so fit inside ------- */
+:root .mochaTitlebar h3 {
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 25px;
+    padding: 0 40px 0 14px;
+    height: 25px;
+}
+
+/* ---------- Dialogs: acrylic glass --------------------------------------- */
+:root .mocha > canvas.mochaCanvas { display: none; }   /* Mocha's own opaque painted body */
+:root .mocha { background: transparent; }
+:root .mochaOverlay {
+    background: var(--win-dialog-glass);
+    -webkit-backdrop-filter: blur(40px) saturate(160%);
+    backdrop-filter: blur(40px) saturate(160%);
+}
+:root :is(.mochaTitlebar, .mochaContentWrapper, .mochaToolbarWrapper) { background: transparent; }
+:root .mochaContentBorder { border-color: var(--win-stroke); }
+:root:not(:has(#desktop)) { background: transparent; }
+:root body:not(:has(#desktop)) { background: transparent; }
+:root .mochaIframe { background: transparent; color-scheme: inherit; }
+
+/* ---------- Tabs in dialogs: no wrapping, thin scroll if narrow ---------- */
+:root .toolbarTabs .tab-menu { flex-wrap: nowrap; overflow-x: auto; }
+:root .tab-menu li a { white-space: nowrap; padding: 6px 9px; gap: 6px; }
+:root .tab-menu li.selected a::after { bottom: 1px; }
+:root #preferencesTabs { padding: 4px 8px 0; border-bottom: 1px solid var(--win-stroke); }
+
+/* ---------- Settings: Windows 11 "card" sections ------------------------- */
+:root fieldset.settings {
+    border: 1px solid var(--win-stroke);
+    border-radius: var(--win-radius-lg);
+    background: var(--win-subtle);
+    margin: 0 0 12px;
+    min-width: 0;
+    padding: 0 16px 10px;
+}
+:root fieldset.settings > legend {
+    float: left;
+    width: 100%;
+    margin: 0;
+    padding: 12px 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+:root fieldset.settings > legend + * { clear: both; }
+:root fieldset.settings fieldset.settings {
+    background: transparent;
+    border-color: var(--win-stroke);
+    margin: 8px 0;
+}
+:root fieldset.settings fieldset.settings > legend { font-size: 13px; padding-top: 10px; }
+:root div.formRow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    margin: 0 0 6px !important;
+}
+:root fieldset.settings label { padding: 2px 0; }
+:root fieldset.settings td { padding: 3px 8px 3px 0; vertical-align: middle; }
+:root fieldset.settings table { border-spacing: 0; }
+:root fieldset.settings input[type="number"] { min-width: 70px; }
+:root fieldset.settings select { padding: 4px 28px 4px 8px; }
+
+/* ---------- Windows 11 checkboxes & radios ------------------------------- */
+:root input[type="checkbox"],
+:root input[type="radio"] {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 0 4px 0 0;
+    padding: 0;
+    vertical-align: middle;
+    background: var(--win-control) center / 14px no-repeat;
+    border: 1px solid var(--win-check-border);
+    border-radius: var(--win-radius);
+    cursor: pointer;
+    transition: background-color 0.1s linear, border-color 0.1s linear;
+}
+:root input[type="checkbox"]:hover,
+:root input[type="radio"]:hover { background-color: var(--win-control-hover); }
+:root input[type="checkbox"]:checked {
+    background-color: var(--win-accent);
+    background-image: var(--win-check-img);
+    border-color: var(--win-accent);
+}
+:root input[type="checkbox"]:indeterminate {
+    background-color: var(--win-accent);
+    background-image: var(--win-dash-img);
+    border-color: var(--win-accent);
+}
+:root input[type="checkbox"]:checked:hover,
+:root input[type="checkbox"]:indeterminate:hover { background-color: var(--win-accent-hover); }
+:root input[type="checkbox"]:active { background-color: var(--win-control-press); }
+:root input[type="checkbox"]:checked:active { background-color: var(--win-accent-press); }
+:root input[type="radio"] { border-radius: 50%; }
+:root input[type="radio"]:checked {
+    background-color: var(--win-on-accent);
+    border: 6px solid var(--win-accent);
+}
+:root input[type="radio"]:checked:hover { border-color: var(--win-accent-hover); }
+:root input[type="checkbox"]:disabled,
+:root input[type="radio"]:disabled { opacity: 0.4; cursor: default; }
+:root input[type="checkbox"]:focus-visible,
+:root input[type="radio"]:focus-visible { outline: 2px solid var(--win-accent); outline-offset: 2px; }
+
+/* ---------- Progress bars: Fluent gradient fill, soft track -------------- */
+:root progress-bar {
+    --color-background-blue: linear-gradient(90deg, var(--win-accent), color-mix(in srgb, var(--win-accent) 72%, white));
+    --color-background-default: rgb(128 128 128 / 24%);
+    --color-text-white: var(--win-on-accent);
+    border-radius: 4px !important;
+    box-shadow: none;
+}
+
+
+/* ==========================================================================
+   v3 — Add-torrent dialog, file tables, combo boxes, tag picker
+   ========================================================================== */
+
+/* Checkbox column in file tables: tree-line image + big checkbox overflowed
+   the narrow cell and turned into "└…". Hide the dotted guide, tighten cell. */
+:root .dynamicTable td > img[src$="L.svg"] { display: none; }
+:root .dynamicTable td:has(> input[type="checkbox"]) {
+    padding: 0 0 0 8px;
+    overflow: visible;
+    text-overflow: clip;
+    text-align: left;
+}
+:root .dynamicTable td > input[type="checkbox"],
+:root #tristateCb,
+:root .dynamicTableFixedHeaderDiv th input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    border-radius: 3px;
+    background-size: 12px;
+    display: inline-block;
+    vertical-align: middle;
+}
+:root .dynamicTable input[type="checkbox"]:indeterminate { background-size: 12px; }
+:root .dynamicTable td { padding-top: 5px; padding-bottom: 5px; }
+
+/* Two-column layout: let the files pane shrink instead of clipping */
+:root #filesColumn { min-width: 0; overflow-x: hidden; }
+:root #filesColumn fieldset.settings { box-sizing: border-box; width: 100%; }
+:root #torrentFilesFilterToolbar { float: none; display: flex; justify-content: flex-end; margin: 0 0 8px; }
+:root #uploadForm .container { gap: 12px; }
+:root #uploadForm .column { min-width: 0; }
+:root #uploadForm textarea { resize: vertical; border-radius: var(--win-radius); min-height: 80px; }
+
+/* Title bar logo vertically centered */
+:root .mochaTitlebar h3 { background-position: 8px 50% !important; }
+
+/* Category combo (select + overlaid input) -> one Win11 ComboBox */
+:root .select-watched-folder-editable {
+    border: 1px solid var(--win-stroke);
+    border-bottom-color: var(--win-stroke-strong);
+    border-radius: var(--win-radius);
+    background: var(--win-control);
+    height: 30px;
+    width: 100%;
+    max-width: 16em;
+    box-sizing: border-box;
+    transition: background-color 0.1s linear;
+}
+:root .select-watched-folder-editable:hover { background: var(--win-control-hover); }
+:root .select-watched-folder-editable:focus-within {
+    background: var(--color-background-primary);
+    border-bottom-color: var(--win-accent);
+    box-shadow: inset 0 -1px 0 var(--win-accent);
+}
+:root .select-watched-folder-editable select {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 0 8px;
+    background-color: transparent;
+    border: 0;
+    box-shadow: none;
+}
+:root .select-watched-folder-editable input {
+    width: calc(100% - 30px);
+    height: 100%;
+    min-height: 0;
+    padding: 0 8px;
+    background: var(--color-background-popup, transparent);
+    border: 0;
+    box-shadow: none;
+    border-radius: var(--win-radius) 0 0 var(--win-radius);
+}
+:root .select-watched-folder-editable select:focus,
+:root .select-watched-folder-editable input:focus { outline: none; box-shadow: none; background-color: transparent; }
+:root #setDefaultCategory { margin-top: 8px; }
+
+/* Tag multi-select (vanillaSelectBox) */
+:root .vsb-main button,
+:root #btn-group-tagsSelect button {
+    background-color: var(--win-control);
+    color: var(--color-text-default);
+    border: 1px solid var(--win-stroke);
+    border-bottom-color: var(--win-stroke-strong);
+    border-radius: var(--win-radius);
+    min-height: 30px;
+    min-width: 140px;
+    padding: 4px 12px;
+}
+:root .vsb-main button:hover { background-color: var(--win-control-hover); }
+:root .vsb-main button:focus { outline: none; border-bottom-color: var(--win-accent); box-shadow: inset 0 -1px 0 var(--win-accent); }
+:root .caret { margin-left: 8px; opacity: 0.7; }
+:root .vsb-menu {
+    background: var(--win-acrylic);
+    -webkit-backdrop-filter: blur(30px) saturate(150%);
+    backdrop-filter: blur(30px) saturate(150%);
+    border: 1px solid var(--win-stroke-strong);
+    border-radius: var(--win-radius-lg);
+    box-shadow: var(--win-shadow-flyout);
+    padding: 4px;
+    color: var(--color-text-default);
+}
+:root .vsb-menu li {
+    font-size: 13px;
+    border-radius: var(--win-radius);
+    margin: 1px 0;
+    padding: 6px 28px;
+    transition: background-color 0.1s linear;
+}
+:root .vsb-menu li:hover { background: var(--win-subtle-hover); }
+:root .vsb-js-search-zone input { border-radius: var(--win-radius); }
+
+/* Path/info text in the dialog */
+:root #diskInfo { color: var(--win-text-secondary); font-size: 12px; margin: 6px 2px 0; }
+:root #loadingSpinner { opacity: 0.8; }
+
+
+/* ==========================================================================
+   v4 — revert blue glow & borderless buttons on main screen; space under Save
+   ========================================================================== */
+
+/* No blue Mica glow: flat background as in the original */
+:root:has(#desktop) {
+    background-image: none;
+    background-color: var(--color-background-default);
+}
+
+/* Toolbar icon buttons: original border on hover */
+:root .iconWrapper,
+:root .toolbox .iconWrapper { border: 1px solid transparent; border-radius: 3px; }
+:root .iconWrapper:hover,
+:root .toolbox .iconWrapper:hover {
+    background: transparent;
+    border: 1px solid #a0a0a0;
+    border-radius: 3px;
+}
+:root .iconWrapper:active { background: transparent; }
+
+/* Tabs (Properties / Preferences): visible filled buttons like the original */
+:root .tab-menu li a {
+    background-color: var(--win-control);
+    border: 1px solid var(--win-stroke-strong);
+    border-bottom-color: var(--win-stroke);
+    border-radius: 4px 4px 0 0;
+    color: var(--color-text-default);
+    font-weight: 400;
+}
+:root .tab-menu li:hover a {
+    background-color: var(--color-background-hover);
+    color: var(--color-text-default);
+}
+:root .tab-menu li.selected a {
+    background-color: var(--color-background-blue);
+    border-color: var(--color-background-blue);
+    color: #fff;
+    font-weight: 400;
+}
+:root .tab-menu li.selected a::after { display: none; }
+
+/* Free space below the Save button on every Preferences page */
+:root div:has(> input[type="button"][onclick*="applyPreferences"]) {
+    margin-top: 16px !important;
+    padding-bottom: 40px;
+}
+:root input[type="button"][onclick*="applyPreferences"] {
+    background: var(--win-accent);
+    color: var(--win-on-accent);
+    border-color: rgb(255 255 255 / 8%);
+    border-bottom-color: rgb(0 0 0 / 40%);
+    min-width: 96px;
+    font-weight: 600;
+}
+:root input[type="button"][onclick*="applyPreferences"]:hover { background: var(--win-accent-hover); }
+:root input[type="button"][onclick*="applyPreferences"]:active { background: var(--win-accent-press); }
+
+
+/* ==========================================================================
+   v5 — real toolbar buttons (<img.mochaToolButton>) get Win11 hover/press;
+        Preferences tabs get proper spacing
+   ========================================================================== */
+
+/* Main toolbar: padding/negative margins keep the original layout, but the
+   hover box has room to draw (no layout shift, no clipping). */
+:root #mochaToolbar { margin-top: 3px; padding: 4px 0 4px 4px; overflow: visible; }
+:root img.mochaToolButton {
+    box-sizing: content-box;
+    padding: 4px;
+    margin: -4px 6px -4px -4px;
+    border: 1px solid transparent;
+    border-radius: var(--win-radius);
+    cursor: pointer;
+    transition: background-color 0.1s linear, border-color 0.1s linear;
+}
+:root img.mochaToolButton:hover {
+    background-color: var(--win-subtle-hover);
+    border-color: var(--win-stroke-strong);
+}
+:root a:active > img.mochaToolButton,
+:root label:active > img.mochaToolButton {
+    background-color: var(--win-subtle);
+    border-color: var(--win-stroke);
+    transform: scale(0.96);
+}
+:root img.mochaToolButton.disabled,
+:root a.disabled > img.mochaToolButton { cursor: default; opacity: 0.4; }
+:root img.mochaToolButton.disabled:hover { background-color: transparent; border-color: transparent; }
+:root #mochaToolbar .divider { padding-left: 14px; }
+
+/* Preferences / dialog tabs: real gaps, no overlap, compact enough to fit */
+:root .tab-menu { gap: 4px; padding: 0 10px; }
+:root #preferencesTabs { padding: 8px 10px 0; }
+:root .tab-menu li { margin: 0; }
+:root .tab-menu li a,
+:root .tab-menu li:first-child a {
+    margin: 0;
+    padding: 6px 10px;
+    gap: 6px;
+    font-size: 12.5px;
+}
+:root .tab-menu li img { width: 16px; height: 16px; flex: none; }
+:root .toolbarTabs { padding-bottom: 0; }
+
+
+/* ==========================================================================
+   v6 — fix main layout regression
+   ========================================================================== */
+
+/* Contain the floated Transfers/Search/RSS tabs again (flow-root = float
+   containment like the original overflow-y:hidden, but without clipping the
+   toolbar button hover boxes). */
+:root #mochaToolbar { display: flow-root; overflow: visible; }
+:root #mainWindowTabs { margin-top: 4px; }
+
+/* "Filter files" box: original float layout in the Properties panel,
+   the flex variant only inside the Add-torrent dialog. */
+:root #torrentFilesFilterToolbar {
+    float: right;
+    display: block;
+    margin: 0 5px 0 0;
+}
+:root #uploadForm #torrentFilesFilterToolbar {
+    float: none;
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 0 8px;
+}
+
+
+/* ==========================================================================
+   v7 — Preferences tab row: space below, no orange hover, no underline
+   ========================================================================== */
+
+/* Breathing room between the tab buttons and the content below */
+:root #preferencesTabs { padding: 10px 12px 14px; border-bottom: 0; }
+:root .toolbarTabs { padding-bottom: 0; }
+:root .mochaToolbarWrapper { padding-bottom: 2px; }
+:root #preferencesTabs li a { border-radius: var(--win-radius); }
+:root .PrefTab { padding-top: 4px; }
+
+/* qBittorrent's dark scheme re-defines the hover color (orange) with higher
+   specificity than my :root block, so set it for dark explicitly. */
+:root.dark { --color-background-hover: var(--win-subtle-hover); --color-icon-hover: none; }
+:root .tab-menu li:hover a { background-color: var(--win-subtle-hover); }
+:root .tab-menu li.selected:hover a { background-color: var(--color-background-blue); }
+:root .tab-menu a, :root .tab-menu a:hover { text-decoration: none; }
+
+
+/* ==========================================================================
+   v8 — Windows-style dialog caption (taller title, 46px close button),
+        dialog paddings, bottom Properties tabs, collapse toggle.
+        Needs the patched scripts/lib/mocha.min.js (header 40px / footer 8px)
+        that ships in qbt-winui-webui.zip.
+   ========================================================================== */
+
+/* Never let my display rules resurrect hidden elements */
+:root .invisible { display: none !important; }
+
+/* ---------- Dialog caption ------------------------------------------------ */
+:root .mochaTitlebar { height: 40px !important; border-radius: var(--win-radius-lg) var(--win-radius-lg) 0 0; }
+:root .mochaTitlebar h3 {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 40px;
+    height: 40px;
+    padding: 0 60px 0 14px;
+    background-size: 20px !important;
+    background-position: 14px 50% !important;
+}
+:root .mochaTitlebar h3[style*="padding-left"] { padding-left: 44px !important; }
+
+:root .mochaControls {
+    top: 0 !important;
+    right: 0 !important;
+    width: auto !important;
+    height: 40px !important;
+    display: flex;
+    flex-direction: row-reverse;
+}
+:root :is(.mochaCloseButton, .mochaMaximizeButton, .mochaMinimizeButton) {
+    float: none;
+    width: 46px;
+    height: 40px;
+    margin: 0;
+    border-radius: 0;
+    transition: background-color 0.1s linear;
+}
+:root .mochaCloseButton { border-top-right-radius: var(--win-radius-lg); }
+:root :is(.mochaCloseButton, .mochaMaximizeButton, .mochaMinimizeButton)::before,
+:root :is(.mochaCloseButton, .mochaMaximizeButton)::after {
+    width: 14px;
+    height: 1.5px;
+    border-radius: 1px;
+}
+:root .mochaCloseButton:hover { background-color: #c42b1c; }
+:root .mochaCloseButton:hover::before,
+:root .mochaCloseButton:hover::after { background-color: #fff; }
+:root .mochaCloseButton:active { background-color: #b02a1c; }
+
+/* ---------- Dialog content paddings (Windows ~ 20px) ---------------------- */
+:root .mochaContent:not(:has(> iframe)) { padding: 12px 20px 16px !important; }
+:root body:not(:has(#desktop)) { padding: 8px 12px 14px; box-sizing: border-box; }
+:root .mochaContentWrapper { border-radius: 0 0 var(--win-radius-lg) var(--win-radius-lg); }
+
+/* ---------- Bottom Properties panel (General/Trackers/Peers/...) --------- */
+:root .panel-header { overflow: visible; }
+:root .panel-headerContent { padding-top: 8px; }
+:root .panel-header .toolbarTabs { padding: 0 10px; }
+:root .panel-header .tab-menu { padding: 0; gap: 4px; }
+:root .panel-header .tab-menu li a,
+:root .panel-header .tab-menu li:first-child a {
+    padding: 7px 14px;
+    border-bottom: 0;
+    border-radius: 6px 6px 0 0;
+}
+:root .panel-header h2 { padding: 6px 12px 0; }
+
+/* Collapse button in the panel header (was an oversized blue circle) */
+:root .panel-header .toolbox { margin: 8px 10px 0 0; padding: 0; height: auto; overflow: visible; }
+:root .panel-header .toolbox.divider { background: none; padding-left: 0; }
+:root .panel-collapse,
+:root .panel-expand {
+    width: 24px !important;
+    height: 24px !important;
+    margin: 0 !important;
+    border-radius: var(--win-radius);
+    background-size: 14px;
+    transition: background-color 0.1s linear;
+}
+:root .panel-collapse:hover,
+:root .panel-expand:hover { background-color: var(--win-subtle-hover); }
+
+/* "Filter files…" box in the Properties tab row */
+:root #torrentFilesFilterToolbar:not(.invisible) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    float: right;
+    margin: 0 8px 0 0;
+}
+:root #torrentFilesFilterInput { height: 30px; margin: 0; }
+:root #uploadForm #torrentFilesFilterToolbar:not(.invisible) { float: none; margin: 0 0 8px; justify-content: flex-end; }
+
+/* Tab row of the main window (Transfers / Search / RSS) */
+:root #mainWindowTabs { margin: 4px 10px 0 0; }
+:root #mainWindowTabs .tab-menu { padding: 0; gap: 4px; }
+
+
+/* ==========================================================================
+   v9 — iframe dialogs (Add torrent, Rename, Speed limits…) were opaque:
+   the iframe element must use the same color-scheme as the page inside it,
+   otherwise Chrome paints an opaque canvas behind the document.
+   ========================================================================== */
+:root iframe.mochaIframe { color-scheme: inherit; background: transparent; }
+:root html.dark iframe, :root.dark iframe { color-scheme: dark; }
+:root:not(.dark) iframe { color-scheme: light; }
+:root.dark:has(#desktop) iframe.mochaIframe { color-scheme: dark; }
+
+
+/* ==========================================================================
+   v10 — progress bars: 20px tall (set in progressbar.js), flat Fluent fill,
+         readable text; compact selects inside tables
+   ========================================================================== */
+:root progress-bar {
+    --color-background-blue: var(--win-accent);
+    --color-background-default: rgb(128 128 128 / 26%);
+    --color-text-white: var(--win-on-accent);
+    border: 0 !important;
+    border-radius: 6px !important;
+    margin: 0 auto !important;
+    overflow: hidden !important;
+    box-shadow: none !important;
+    font-size: 12px;
+    font-weight: 600;
+    min-width: 60px;
+}
+:root .dynamicTable td:has(> progress-bar) { padding-top: 4px; padding-bottom: 4px; }
+
+/* "Download Priority" etc. selects inside tables were making rows very tall */
+:root .dynamicTable select {
+    min-height: 24px;
+    height: 24px;
+    padding: 0 24px 0 8px;
+    font-size: 12.5px;
+}
+
+
+/* ==========================================================================
+   v11 — Properties panel header must contain its floated tabs & filter box
+   (v8's overflow:visible let them escape: header collapsed, tabs were covered
+   by the table and the table shrank next to the floated "Filter files").
+   ========================================================================== */
+:root .panel-header { display: flow-root; overflow: hidden; }
+:root .panel-headerContent { display: flow-root; padding-top: 8px; }
+:root .panel-header .toolbarTabs { display: flow-root; padding: 0 10px; }
+:root .panel-header .tab-menu { display: flex; float: none; }
+:root #torrentFilesFilterToolbar:not(.invisible) { margin: 0 0 6px 8px; }
+
+
+/* ==========================================================================
+   v12 — Properties panel header height, file-tree guide lines, General tab
+   (tree guides need the --depth patch in scripts/dynamicTable.js)
+   ========================================================================== */
+
+/* Header: the empty 22px <h2> used to define its height; tabs are 34px tall */
+:root #propertiesPanel_header,
+:root .panel-header { min-height: 42px; }
+:root .panel-headerContent > h2:empty { display: none; }
+:root .panel-headerContent { padding-top: 8px; min-height: 34px; }
+:root .panel-header .toolbarTabs { padding: 0 12px; }
+
+/* ---------- File tree guide lines ---------------------------------------- */
+:root .dynamicTable td[style*="--depth"] {
+    --win-guide: rgb(128 128 128 / 40%);
+    background-image: repeating-linear-gradient(
+        to right,
+        transparent 0 15px,
+        var(--win-guide) 15px 16px,
+        transparent 16px 20px
+    );
+    background-size: calc(var(--depth, 0) * 20px) 100%;
+    background-repeat: no-repeat;
+    background-origin: border-box;
+}
+
+/* ---------- General tab --------------------------------------------------- */
+:root #propGeneral { padding: 10px 12px 16px; box-sizing: border-box; }
+:root #propGeneral > hr { display: none; }
+
+:root #propBarsWrapper {
+    grid-template-columns: auto 1fr auto;
+    gap: 8px 12px;
+    margin: 0 0 14px;
+    padding: 0 4px;
+}
+:root .propBarLabel { text-align: left; color: var(--win-text-secondary); min-width: 84px; }
+:root #progress, :root #availability { display: block; }
+:root #progressPercentage, :root #averageAvailability {
+    min-width: 52px;
+    text-align: right;
+    font-weight: 600;
+}
+
+:root #propGeneral fieldset {
+    border: 1px solid var(--win-stroke);
+    border-radius: var(--win-radius-lg);
+    background: var(--win-subtle);
+    margin: 0 0 12px;
+    min-width: 0;
+    padding: 0 16px 8px;
+}
+:root #propGeneral fieldset > legend {
+    float: left;
+    width: 100%;
+    margin: 0;
+    padding: 10px 0 6px;
+    font-size: 14px;
+}
+:root #propGeneral fieldset > legend + * { clear: both; }
+:root #propGeneral table { border-spacing: 0; table-layout: auto; }
+:root #propGeneral td { padding: 4px 16px 4px 0; vertical-align: top; overflow-wrap: anywhere; }
+:root #propGeneral td:not(.generalLabel):not([colspan]) { width: 22%; font-weight: 500; }
+:root td.generalLabel {
+    text-align: left;
+    color: var(--win-text-secondary);
+    padding-right: 10px !important;
+    white-space: nowrap;
+    font-size: 12.5px;
+}
+:root #torrent_hash_v1, :root #torrent_hash_v2 {
+    font-family: "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", monospace;
+    font-size: 12px;
+}
+
+
+/* ==========================================================================
+   v13 — Properties tabs (General/Trackers/...) and main tabs
+         (Transfers/Search/RSS) look like the Preferences tab buttons;
+         "Filter files" aligned with them.
+   ========================================================================== */
+:root .panel-header .tab-menu li a,
+:root .panel-header .tab-menu li:first-child a,
+:root #mainWindowTabs .tab-menu li a {
+    padding: 6px 12px;
+    border: 1px solid var(--win-stroke-strong);
+    border-bottom-color: var(--win-stroke);
+    border-radius: var(--win-radius);
+    font-size: 12.5px;
+    gap: 6px;
+}
+:root .panel-header .tab-menu li.selected a,
+:root #mainWindowTabs .tab-menu li.selected a {
+    border-color: var(--color-background-blue);
+}
+
+/* buttons are separate now: give the row air above and below */
+:root #propertiesPanel_header,
+:root .panel-header { min-height: 50px; }
+:root .panel-headerContent { padding: 9px 0 9px; min-height: 32px; }
+:root .panel-header .toolbarTabs { padding: 0 12px; }
+:root .panel-header .tab-menu { gap: 6px; align-items: center; }
+
+/* right side: filter box and collapse button centered on the button row */
+:root #torrentFilesFilterToolbar:not(.invisible) {
+    height: 32px;
+    margin: 0 0 0 10px;
+    align-items: center;
+}
+:root #torrentFilesFilterInput { height: 32px; width: 220px; margin: 0; box-sizing: border-box; }
+:root .panel-header .toolbox { margin: 13px 12px 0 0; }
+
+
+/* ==========================================================================
+   v14 — Menus (top drop-downs + context menus): one icon column, text always
+         starts at the same x, equal item height, inset separators.
+   ========================================================================== */
+:root #desktopNavbar li ul li a,
+:root #desktopNavbar li ul li div.anchor,
+:root .contextMenu li a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 30px;
+    margin: 1px 4px;
+    padding: 0 32px 0 36px;      /* 10 (gap) + 16 (icon) + 10 */
+    min-width: 200px;
+    gap: 0;
+    line-height: 1.3;
+    font-size: 13px;
+    white-space: nowrap;
+}
+:root #desktopNavbar li ul li div.anchor label { display: flex; align-items: center; cursor: pointer; }
+
+/* icon pinned in the left column, vertically centered */
+:root #desktopNavbar li ul li .MyMenuIcon,
+:root .contextMenu li .MyMenuIcon,
+:root .contextMenu li a > img {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    margin: 0 !important;
+    transform: translateY(-50%);
+}
+
+/* separators: inset hairline, same spacing everywhere */
+:root #desktopNavbar li ul li.divider,
+:root .contextMenu li.divider,
+:root .contextMenu li.separator {
+    border-top: 0;
+    margin: 4px 0 0;
+    padding-top: 5px;
+    position: relative;
+}
+:root #desktopNavbar li ul li.divider::before,
+:root .contextMenu li.divider::before,
+:root .contextMenu li.separator::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12px;
+    right: 12px;
+    height: 1px;
+    background: var(--win-stroke-strong);
+}
+
+/* sub-menu arrow stays inside the padding */
+:root #desktopNavbar ul li a.arrow-right::after,
+:root .contextMenu li a.arrow-right::after { right: 12px; }
+
+/* context sub-menus: align first item with the parent item (taller items now) */
+:root .contextMenu li ul { margin-top: -36px; }
