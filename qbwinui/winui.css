@@ -1315,3 +1315,101 @@
 
 /* context sub-menus: align first item with the parent item (taller items now) */
 :root .contextMenu li ul { margin-top: -36px; }
+
+
+/* ==========================================================================
+   v15 — sidebar category tree: expand/collapse arrow + guide lines
+   (guide lines need the --depth patch in scripts/client.js)
+   ========================================================================== */
+
+/* The toggle is a <button>; my generic button style turned it into a big
+   empty square and replaced its arrow. Restore the arrow, keep it small. */
+:root button.categoryToggle {
+    width: 18px;
+    height: 18px;
+    min-height: 0;
+    padding: 0;
+    margin: 0 2px 0 -2px;
+    border: 0;
+    border-radius: var(--win-radius);
+    box-shadow: none;
+    background-color: transparent;
+    background-image: url("../images/go-down.svg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 12px;
+    vertical-align: middle;
+    transition: transform 0.2s var(--win-ease), background-color 0.1s linear;
+}
+:root button.categoryToggle:hover { background-color: var(--win-subtle-hover); }
+:root button.categoryToggle:active { background-color: var(--win-subtle); }
+:root .collapsedCategory > .link .categoryToggle { transform: rotate(-90deg); }
+
+/* Guide line for each nested level: drawn on the child list, x position
+   comes from the parent's depth (set in client.js). */
+:root .subcategories li > ul { position: relative; }
+:root .subcategories li > ul::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 5px;
+    left: calc(var(--depth, 0) * 20px + 21px);
+    width: 1px;
+    background: rgb(128 128 128 / 40%);
+    pointer-events: none;
+}
+
+
+/* ==========================================================================
+   v16 — category tree: one indent rule for every row (JS sets 6px inline on
+         categories only, so "All"/"Uncategorized" were 2px off), guide line
+         exactly under the arrow centre, short connectors to child rows.
+   ========================================================================== */
+:root ul.filterList span.link {
+    padding-left: calc(var(--depth, 0) * 20px + 8px) !important;
+}
+
+/* guide: arrow centre = 6 (row margin) + 8 (padding) - 2 (toggle margin) + 9 */
+:root .subcategories li > ul::before {
+    left: calc(var(--depth, 0) * 20px + 21px);
+    top: -2px;
+    bottom: 12px;
+}
+
+/* connector from the guide line to each child row */
+:root .subcategories li li > .link::after {
+    content: "";
+    position: absolute;
+    left: calc(var(--depth, 1) * 20px - 5px);
+    top: 50%;
+    width: 11px;
+    height: 1px;
+    background: rgb(128 128 128 / 40%);
+    pointer-events: none;
+}
+
+
+/* ==========================================================================
+   v17 — category tree lines, classic style: per-child vertical segment
+         (full height, or up to the row centre for the last child = "L"),
+         connector reaches the child's icon.
+   ========================================================================== */
+:root .subcategories li { position: relative; }
+:root .subcategories li > ul::before { display: none; }     /* replaced by li::before */
+
+:root .subcategories li li::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--depth, 1) * 20px + 1px);   /* = parent's arrow centre */
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgb(128 128 128 / 40%);
+    pointer-events: none;
+}
+:root .subcategories li li:last-child::before { bottom: auto; height: 16px; }
+
+:root .subcategories li li > .link::after {
+    left: calc(var(--depth, 1) * 20px - 5px);
+    width: 26px;                                /* ends 5px before the icon */
+}

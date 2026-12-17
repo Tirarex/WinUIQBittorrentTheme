@@ -763,6 +763,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                 const displayName = category.nameSegments.at(-1);
                 const listItem = createLink(category.categoryName, displayName, category.categoryCount);
                 listItem.firstElementChild.style.paddingLeft = `${(category.nameSegments.length - 1) * 20 + 6}px`;
+                listItem.style.setProperty("--depth", category.nameSegments.length - 1);
 
                 parent.appendChild(listItem);
 
